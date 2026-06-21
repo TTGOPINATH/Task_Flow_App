@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/app.js" />
+
+    <title>Project Tasks</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body style="background: #f5f7fb">
+    <div class="container py-5">
+      <!-- HEADER -->
+
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+          <h1 class="fw-bold">{{ project.Project_name }}</h1>
+
+          <p class="text-muted">Project Tasks</p>
+        </div class="d-flex gap-3">
+
+        <!-- Add Task Button -->
+
+        <a
+          href="/add-task-page"
+          class="btn btn-primary rounded-pill px-4 shadow" style="margin-left: 60%;"
+        >
+          <i class="bi bi-plus-circle-fill"></i>
+
+          Add Task
+        </a>
+        <a href="/projects" class="btn btn-dark rounded-pill px-4"> Back </a>
+      </div>
+
+      <!-- TASKS -->
+
+      <div class="row g-4">
+        {% for task in tasks %}
+
+        <div class="col-lg-4 col-md-6">
+          <div class="card border-0 shadow rounded-4 h-100">
+            <div class="card-body p-4">
+              <h4 class="fw-bold">{{ task.Task_name }}</h4>
+
+              <hr />
+
+              <p>
+                <strong>Assigned To:</strong>
+
+                {{ task.Assigned_to }}
+              </p>
+
+              <p>
+                <strong>Assigned By:</strong>
+
+                {{ task.Assigned_By }}
+              </p>
+
+              <p>
+                <strong>Status:</strong>
+
+                {{ task.Status }}
+              </p>
+              <p>
+                <strong>Description:</strong>
+
+                {{ task.Description }}
+              </p>
+
+              <p>
+                <strong>Deadline:</strong>
+
+                {{ task.Deadline }}
+              </p>
+            </div>
+            <div class="mt-3 d-flex gap-2" style="margin-left: 10px; margin-bottom: 10px;">
+                <a
+                  href="/edit-task/{{ task.Project_id }}/{{ task.Task_name }}"
+                  class="btn btn-warning"
+                >
+                  Edit
+                </a>
+
+                <a
+                  href="/delete-task/{{ task.Project_id }}/{{ task.Task_name }}"
+                  class="btn btn-danger"
+                >
+                  Delete
+                </a>
+        </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <h2 style="margin-top: 40px; padding: 20px 0;">Completed Tasks</h2>
+
+<div class="task-grid">
+
+{% for task in completed_tasks %}
+
+<div class="task-card completed">
+
+    <h3>{{ task.Task_name }}</h3>
+
+    <p>{{ task.Project_name }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+    </div>
+    <script src="/static/app.js"></script>
+    <script>
+history.replaceState(null, null, location.href);
+</script>
+  </body>
+</html>

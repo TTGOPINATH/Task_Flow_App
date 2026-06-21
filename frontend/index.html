@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/app.js" />
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+    <title>TaskFlow</title>
+  </head>
+  <body style="background-color: lightcyan; margin: 0%; margin-top: 0%">
+    <div class="nav-container">
+
+  <div class="Title">
+
+    <p style="font-size: 24px; margin: 15px;">TaskFlow</p>
+
+    <ul>
+      <li><a href="#dashboard">Dashboard</a></li>
+
+      <!------- <li><a href="/tasks">Tasks</a></li> ------->
+
+      <li><a href="/projects">Projects</a></li>
+
+      <li><a href="#account">Accounts</a></li>
+
+      <li><a href="/logout">
+    <button class="logout-btn" onclick="logout()">
+        Logout
+    </button>
+</a></li>
+      <li>
+    <a href="/trash" class="nav-link-custom">
+
+        <i class="bi bi-trash3-fill nav-icon"></i>
+
+        <span>Trash</span>
+
+    </a>
+</li>
+    </ul>
+
+  </div>
+
+</div>
+
+<div class="user-profile">
+  <div class="user-avatar">
+    {{ current_user.Username[0] }}
+  </div>
+
+  <div class="user-details">
+    <h4>{{ current_user.Username }}</h4>
+    <p>{{ current_user.Mail }}</p>
+    <span>{{ current_user.Role }}</span>
+  </div>
+</div>
+
+    <div id="dashboard">
+      <h2>Dashboard</h2>
+      <div class="dash-card">
+        <p style="margin-top: 20px">Tasks</p>
+        <h2 id="task-count">{{ total_tasks }}</h2>
+      </div>
+      <div class="dash-card">
+        <p style="margin-top: 20px">Projects</p>
+        <h2 id="project-count">{{ total_projects }}</h2>
+      </div>
+      <div class="dash-card">
+        <p style="margin-top: 20px">Completed</p>
+        <h2 id="completed-count">{{ completed_tasks }}</h2>
+      </div>
+      <div class="dash-card">
+        <p style="margin-top: 20px">Pendings</p>
+        <h2 id="pending-count">{{ pending_tasks }}</h2>
+      </div>
+      <div class="dash-card">
+        <p style="margin-top: 20px">In Process</p>
+        <h2 id="in-process-count">{{ in_process_tasks }}</h2>
+      </div>
+
+      
+
+      <h2 style="margin: 20px">Recent Projects</h2>
+      <div class="table-wrapper">
+      <table class="recent-task-table">
+        <tr>
+          <th>Project_ID</th>
+          <th>Project_Name</th>
+          <th>Created_On</th>
+          <th>Deadline</th>
+        </tr>
+        </tr>
+        {% for project in projects %}
+        <tr>
+          <td>{{ project.Project_id }}</td>
+          <td>{{ project.Project_name }}</td>
+          <td>{{ project.Created_on }}</td>
+          <td>{{ project.Deadline }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      </div>
+
+
+      <div id="account">
+        <h2 style="margin: 10px">Accounts</h2>
+        <div class="table-wrapper">
+          <table class="account-table">
+            <tr>
+              <th>{{columns1[0]}}</th>
+              <th>{{columns1[1]}}</th>
+              <th>{{columns1[2]}}</th>
+            <th>{{columns1[4]}}</th>
+          </tr>
+          {% for accounts in accounts %}
+          <tr>
+            <td>{{ accounts.User_id }}</td>
+            <td>{{ accounts.Username }}</td>
+            <td>{{ accounts.Mail }}</td>
+            <td>{{ accounts.Role }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
